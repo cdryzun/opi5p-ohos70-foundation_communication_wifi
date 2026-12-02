@@ -1,0 +1,439 @@
+{
+    "name": "ohos-wifiManager",
+    "version": "1.0.0",
+    "description": "WiFi management tool: STA enable/disable, scan, connect, linked info and hotspot (AP) management",
+    "executablePath": "/system/bin/cli_tool/executable/ohos-wifiManager",
+    "requirePermissions": [],
+    "hasSubCommand": true,
+    "inputSchema": {
+        "type": "object",
+        "properties": {}
+    },
+    "outputSchema": {
+        "type": "object",
+        "properties": {}
+    },
+    "subcommands": {
+    "sta-enable": {
+        "description": "Enable WiFi STA mode",
+        "requirePermissions": [
+            "ohos.permission.cli.MANAGE_WIFI_TOGGLE"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "message": { "type": "string" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "sta-disable": {
+        "description": "Disable WiFi STA mode",
+        "requirePermissions": [
+            "ohos.permission.cli.MANAGE_WIFI_TOGGLE"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "message": { "type": "string" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "scan-start": {
+        "description": "Start WiFi scan",
+        "requirePermissions": [
+            "ohos.permission.cli.MANAGE_WIFI_SCAN"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "message": { "type": "string" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "scan-list": {
+        "description": "List WiFi scan results",
+        "requirePermissions": [
+            "ohos.permission.cli.MANAGE_WIFI_SCAN"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "networks": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "ssid": { "type": "string" },
+                                    "bssid": { "type": "string" },
+                                    "securityType": { "type": "number" },
+                                    "rssi": { "type": "number" },
+                                    "frequency": { "type": "number" }
+                                }
+                            }
+                        },
+                        "count": { "type": "number" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "sta-connect": {
+        "description": "Connect to a specified WiFi network in STA mode. Supports open networks and WPA/WPA2/WPA3-PSK secured networks. The preSharedKey parameter is required for encrypted WiFi and optional for open WiFi.",
+        "requirePermissions": [
+            "ohos.permission.cli.MANAGE_WIFI_SCAN",
+            "ohos.permission.cli.MANAGE_WIFI_CONNECT"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ssid": { "type": "string" },
+                "preSharedKey": { "type": "string" }
+            },
+            "required": [
+                "ssid"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "ssid": {
+                            "type": "string",
+                            "description": "The SSID of the connected WiFi network"
+                        },
+                        "message": {
+                            "type": "string",
+                            "description": "Connection result message"
+                        }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "sta-getLinkedInfo": {
+        "description": "Get current WiFi linked information (SSID, BSSID, signal, frequency, link speed)",
+        "requirePermissions": [
+            "ohos.permission.cli.MANAGE_WIFI_SCAN"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "ssid": { "type": "string" },
+                        "bssid": { "type": "string" },
+                        "rssi": { "type": "number" },
+                        "frequency": { "type": "number" },
+                        "linkSpeed": { "type": "number" },
+                        "detailedState": { "type": "string" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "hotspot-enable": {
+        "description": "Enable the WiFi hotspot (AP mode)",
+        "requirePermissions": [
+            "ohos.permission.MANAGE_WIFI_HOTSPOT",
+            "ohos.permission.GET_WIFI_INFO"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "message": { "type": "string" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "hotspot-disable": {
+        "description": "Disable the WiFi hotspot",
+        "requirePermissions": [
+            "ohos.permission.MANAGE_WIFI_HOTSPOT",
+            "ohos.permission.GET_WIFI_INFO"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "message": { "type": "string" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "hotspot-config-set": {
+        "description": "Set WiFi hotspot SSID, password or band. Provide at least one of ssid, preSharedKey or band. preSharedKey is 8~63 characters; band is one of 2.4G or 5G.",
+        "requirePermissions": [
+            "ohos.permission.SET_WIFI_INFO",
+            "ohos.permission.GET_WIFI_INFO",
+            "ohos.permission.SET_WIFI_CONFIG",
+            "ohos.permission.GET_WIFI_CONFIG"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ssid": { "type": "string" },
+                "preSharedKey": { "type": "string" },
+                "band": { "type": "string" }
+            },
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "ssid": { "type": "string" },
+                        "band": { "type": "string" },
+                        "message": { "type": "string" }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "hotspot-config-get": {
+        "description": "Get current WiFi hotspot configuration and running state, including supported bands",
+        "requirePermissions": [
+            "ohos.permission.GET_WIFI_INFO",
+            "ohos.permission.GET_WIFI_CONFIG"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "active": { "type": "boolean" },
+                        "state": { "type": "string" },
+                        "ssid": { "type": "string" },
+                        "band": { "type": "string" },
+                        "channel": { "type": "number" },
+                        "maxConn": { "type": "number" },
+                        "ipAddress": { "type": "string" },
+                        "hasPassword": { "type": "boolean" },
+                        "validBands": {
+                            "type": "array",
+                            "items": { "type": "string" }
+                        }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "hotspot-blocklist-get": {
+        "description": "List devices currently blocklisted from the WiFi hotspot",
+        "requirePermissions": [
+            "ohos.permission.MANAGE_WIFI_HOTSPOT",
+            "ohos.permission.GET_WIFI_INFO"
+        ],
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "type": { "type": "string" },
+                "status": { "type": "string" },
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "count": { "type": "number" },
+                        "stations": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "bssid": { "type": "string" },
+                                    "ipAddr": { "type": "string" },
+                                    "deviceName": { "type": "string" }
+                                }
+                            }
+                        }
+                    }
+                },
+                "errCode": { "type": "string" },
+                "errMsg": { "type": "string" },
+                "suggestion": { "type": "string" }
+            }
+        }
+    },
+    "wifi-exception":{
+        "description":"List or clear WiFi exception records grouped by SSID",
+        "requirePermissions":[
+            "ohos.permission.cli.MANAGE_WIFI_SCAN"
+        ],
+        "inputSchema":{
+            "type":"object",
+            "properties":{
+                "clear":{"type":"boolean"},
+                "ssid":{"type":"string"},
+                "category":{"type":"string"},
+                "reason":{"type":"number"},
+                "per-ap":{"type":"number"}
+            },
+            "required":[]
+        },
+        "outputSchema":{
+            "type":"object",
+            "properties":{
+                "type":{"type":"string"},
+                "status":{"type":"string"},
+                "data":{
+                    "type":"object",
+                    "properties":{
+                        "exceptions":{
+                            "type":"array",
+                            "items":{
+                                "type":"object",
+                                "properties":{
+                                    "ssid":{"type":"string"},
+                                    "faults":{
+                                        "type":"array",
+                                        "items":{
+                                            "type":"object",
+                                            "properties":{
+                                                "timestamp":{"type":"number"},
+                                                "timeReadable":{"type":"string"},
+                                                "reasonCode":{"type":"number"},
+                                                "reason":{"type":"string"},
+                                                "category":{"type":"string"},
+                                                "suggestion":{"type":"string"}
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "count":{"type":"number"}
+                    }
+                },
+                "errCode":{"type":"string"},
+                "errMsg":{"type":"string"},
+                "suggestion":{"type":"string"}
+            }   
+        }
+    }
+    },
+    "eventTypes": [],
+    "eventSchemas": {}
+}
